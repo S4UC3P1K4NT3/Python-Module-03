@@ -61,20 +61,21 @@ if __name__ == "__main__":
     print(f"Item list: {list(inv.keys())}")
     print(f"Total quantity of the {len(list(inv.keys()))} items:"
           f" {sum(inv.values())}")
-    max = list(inv.values())[0]
-    maxstr = list(inv.keys())[0]
-    min = list(inv.values())[0]
-    minstr = list(inv.keys())[0]
-    for elem in inv:
-        print(f"Item {elem} represents "
-              f"{round(inv[elem] / sum(inv.values()) * 100, 1)}%")
-        if inv[elem] > max:
-            max = inv[elem]
-            maxstr = elem
-        if inv[elem] < max:
-            min = inv[elem]
-            minstr = elem
-    print(f"Item most abundant: {maxstr} with quantity {max}")
-    print(f"Item Item least abundant: {minstr} with quantity {min}")
+    if len(inv) > 0:
+        max = list(inv.values())[0]
+        maxstr = list(inv.keys())[0]
+        min = list(inv.values())[0]
+        minstr = list(inv.keys())[0]
+        for elem in inv:
+            print(f"Item {elem} represents "
+                  f"{round(inv[elem] / sum(inv.values()) * 100, 1)}%")
+            if inv[elem] > max:
+                max = inv[elem]
+                maxstr = elem
+            if inv[elem] < max:
+                min = inv[elem]
+                minstr = elem
+            print(f"Item most abundant: {maxstr} with quantity {max}")
+            print(f"Item Item least abundant: {minstr} with quantity {min}")
     inv.update({'magic_item': 1})
     print(f"Updated inventory: {inv}")
