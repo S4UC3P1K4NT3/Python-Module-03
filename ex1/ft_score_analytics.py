@@ -14,7 +14,7 @@ def checkint(val: int) -> int:
         return False
 
 
-def main():
+if __name__ == "__main__":
     i = 1
     j = 0
     lst = []
@@ -37,7 +37,3 @@ def main():
     else:
         print("No scores provided. Usage: "
               "python3 ft_score_analytics.py <score1> <score2> ...")
-
-
-if __name__ == "__main__":
-    main()
