@@ -6,7 +6,7 @@ def avg(scores: list) -> float:
     return total
 
 
-def checkint(val: int) -> int:
+def checkint(val: str) -> int:
     try:
         int(val)
         return True

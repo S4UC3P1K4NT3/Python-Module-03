@@ -1,16 +1,23 @@
 import random
 
 
-def gen_player_achievements():
+def tolst(achvmnts: set) -> list:
+    lst = []
+    for elem in achvmnts:
+        lst += [elem]
+    return lst
+
+
+def gen_player_achievements() -> None:
     achvmnts = set(['Crafting Genius', 'Strategist', 'World Savior',
                     'Speed Runner', 'Survivor', 'Master Explorer',
                     'Treasure Hunter', 'Unstoppable', 'First Steps',
                     'Collector Supreme', 'Untouchable', 'Sharp Mind',
                     'Boss Slayer'])
-    Alice = set(random.choices(list(achvmnts), k=13))
-    Bob = set(random.choices(list(achvmnts), k=13))
-    Charlie = set(random.choices(list(achvmnts), k=13))
-    Dylan = set(random.choices(list(achvmnts), k=13))
+    Alice = set(random.choices(tolst(achvmnts), k=13))
+    Bob = set(random.choices(tolst(achvmnts), k=13))
+    Charlie = set(random.choices(tolst(achvmnts), k=13))
+    Dylan = set(random.choices(tolst(achvmnts), k=13))
     print(f"Player Alice: {Alice}")
     print(f"Player Bob: {Bob}")
     print(f"Player Charlie: {Charlie}")

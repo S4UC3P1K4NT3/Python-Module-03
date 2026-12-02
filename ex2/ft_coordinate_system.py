@@ -1,9 +1,9 @@
 import math
 
 
-def get_player_pos() -> tuple:
+def get_player_pos() -> tuple[float, float, float]:
     rawinput = input("Enter new coordinates as floats in format 'x,y,z': ")
-    coords = ()
+    coords = []
     actual = ""
     syntax = 0
     for char in rawinput:
@@ -15,7 +15,7 @@ def get_player_pos() -> tuple:
     for char in rawinput:
         if char == ',':
             try:
-                coords += (float(actual),)
+                coords += [float(actual)]
             except ValueError as err:
                 print(f"Error on parameter '{actual}': {err}")
                 return get_player_pos()
@@ -23,11 +23,11 @@ def get_player_pos() -> tuple:
         else:
             actual += char
     try:
-        coords += (float(actual),)
+        coords += [float(actual)]
     except ValueError as err:
         print(f"Error on parameter '{actual}': {err}")
         return get_player_pos()
-    return coords
+    return (coords[0], coords[1], coords[2])
 
 
 if __name__ == "__main__":
