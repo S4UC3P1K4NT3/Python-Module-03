@@ -16,7 +16,15 @@ def gen_player_achievements():
     print(f"Player Charlie: {Charlie}")
     print(f"Player Dylan: {Dylan}\n")
     print(f"All distinct achievemens: {achvmnts}\n")
-    print(f"Common achievements: {}")
+    print(f"Common achievements: {Alice & Bob & Charlie & Dylan}\n")
+    print(f"Only Alice has: {achvmnts - Dylan - Charlie - Bob & Alice}")
+    print(f"Only Bob has: {achvmnts - Dylan - Charlie - Alice & Bob}")
+    print(f"Only Charlie has: {achvmnts - Dylan - Alice - Bob & Charlie}")
+    print(f"Only Dylan has: {achvmnts - Alice - Charlie - Bob & Dylan}\n")
+    print(f"Alice is missing: {achvmnts - Alice}")
+    print(f"Bob is missing: {achvmnts - Bob}")
+    print(f"Charlie is missing: {achvmnts - Charlie}")
+    print(f"Dylan is missing: {achvmnts - Dylan}")
 
 
 if __name__ == "__main__":

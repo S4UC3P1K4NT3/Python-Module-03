@@ -34,13 +34,15 @@ if __name__ == "__main__":
     coords = get_player_pos()
     print(f"Got a first tuple: {coords}")
     print(f"It includes: X={coords[0]}, Y={coords[1]}, Z={coords[2]}")
+    dist = round(math.sqrt((0 - coords[0])**2 +
+                           (0 - coords[1])**2 +
+                           (0 - coords[2])**2), 4)
     print("Distance to center: "
-          f"{round(math.sqrt((0 - coords[0])**2 +
-                             (0 - coords[1])**2 +
-                             (0 - coords[2])**2), 4)}\n")
+          f"{dist}\n")
     print("Get a second set of coordinates")
     coords2 = get_player_pos()
+    dist = round(math.sqrt((coords2[0] - coords[0])**2 +
+                           (coords2[1] - coords[1])**2 +
+                           (coords2[2] - coords[2])**2), 4)
     print("Distance between the 2 sets of coordinates:"
-          f"{round(math.sqrt((coords2[0] - coords[0])**2 +
-                             (coords2[1] - coords[1])**2 +
-                             (coords2[2] - coords[2])**2), 4)}")
+          f"{dist}")
